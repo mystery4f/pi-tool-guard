@@ -1,0 +1,26 @@
+{
+  "name": "pi-tool-guard",
+  "version": "0.1.0",
+  "description": "Disable individual tools at packageName/toolName granularity — a tool-level firewall for pi packages",
+  "type": "module",
+  "license": "MIT",
+  "pi": {
+    "extensions": [
+      "./extensions/index.ts"
+    ]
+  },
+  "vstack": {
+    "extensionManager": {
+      "displayName": "Tool Guard",
+      "settings": [
+        {
+          "key": "disabledTools",
+          "type": "string",
+          "label": "Disabled Tools",
+          "description": "Comma-separated list of packageName/toolName patterns to disable (e.g. 'pi-simplify/my_tool, pi-fzf/*')",
+          "apply": "reload"
+        }
+      ]
+    }
+  }
+}
